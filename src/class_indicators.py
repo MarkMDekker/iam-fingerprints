@@ -102,7 +102,7 @@ class Indicators(object):
 
     def dim_strategy(self):
         print("- Calculate mitigation strategy indicators")
-        self.xr_ind["Carbon Intensity"]             = self.xr_diag.sel(variable = 'Emissions|Kyoto Gases').value / self.xr_diag.sel(variable = 'Final Energy').value
+        self.xr_ind["Carbon Intensity"]             = self.xr_diag.sel(variable = 'Emissions|CO2|Energy and Industrial Processes').value / self.xr_diag.sel(variable = 'Final Energy').value
         self.xr_ind["Carbon Intensity Reduction"]   = (self.xr_ind.sel(year=2025)['Carbon Intensity'] - self.xr_ind['Carbon Intensity']) / self.xr_ind.sel(year=2025)['Carbon Intensity']
         self.xr_ind["Energy Intensity"]             = self.xr_diag.sel(variable = 'Final Energy').value / self.xr_diag.sel(variable = 'GDP|PPP').value
         self.xr_ind["Energy Intensity Reduction"]   = (self.xr_ind.sel(year=2025)['Energy Intensity'] - self.xr_ind['Energy Intensity']) / self.xr_ind.sel(year=2025)['Energy Intensity']
